@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+	<!-- ### Change assignment number ### -->
+    <title>COMP 2211 Assignment 2: Roadside Traffic Sign Recognition</title>
+
+   <!-- Bootstrap core CSS -->
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom styles for this template -->
+  <link href="css/blog-home.css" rel="stylesheet">
+
+  <!-- For code highlighting -->
+  <link href="vendor/prism/prism.css" rel="stylesheet" />
+
+  <style>
+    pre {
+      background: #f4f4f4;
+      border: 1px solid #ddd;
+      border-left: 3px solid #f36d33;
+      color: #666;
+      page-break-inside: avoid;
+      font-family: monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 1.6em;
+      max-width: 100%;
+      overflow: auto;
+      padding: 1em 1.5em;
+      display: block;
+      word-wrap: break-word;
+    }
+
+    span.input {
+      color: #00f700;
+      ;
+    }
+
+    /* table {
+      width: 100%;
+      display: inline-block;
+      overflow-x: auto;
+    }
+
+    table caption {
+      font-size: medium;
+    }
+
+    table thead th {
+      background-color: #ddd;
+    }
+
+    table th,
+    table td {
+      text-align: left;
+      padding: 3px 6px;
+      border-width: 1px;
+      border-style: solid;
+      border-color: #aaa #aaa;
+    }
+
+    table tr:nth-child(even) {
+      background-color: #eee;
+    } */
+
+    blockquote {
+      border: 1px solid #b3b3b3;
+      border-left: 10px solid #b3b3b3;
+      border-radius: 0px;
+      background: #fafafa;
+      font-size: 18px;
+      font-family: Georgia, serif;
+      margin: 10px;
+      padding: 10px 20px;
+    }
+
+    blockquote p {
+      margin: 0;
+      line-height: 30px;
+      padding-bottom: 20px;
+    }
+
+    blockquote.small {
+      display: block;
+      font-size: 80%;
+      color: brown;
+      text-align: right;
+    }
+
+    code {
+      /* color: goldenrod; */
+      font-size: 1em;
+      /* background: none !important; */
+    }
+
+    figure.figure {
+      width: 100%;
+      text-align: center;
+    }
+
+    .bd-callout {
+      padding: 1.25rem;
+      margin-top: 1.25rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid #eee;
+      border-left-width: .25rem;
+      border-radius: .25rem;
+    }
+
+    .bd-callout h4 {
+      margin-top: 0;
+      margin-bottom: .25rem;
+    }
+
+    .bd-callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bd-callout code {
+      border-radius: .25rem;
+    }
+
+    .bd-callout+.bd-callout {
+      margin-top: -.25rem;
+    }
+
+    .bd-callout-info {
+      border-left-color: #5bc0de;
+    }
+
+    .bd-callout-warning {
+      border-left-color: #f0ad4e;
+    }
+
+    .bd-callout-danger {
+      border-left-color: #d9534f;
+    }
+
+    .bd-callout-success {
+      border-left-color: #5cb85c;
+    }
+
+    .bd-callout-primary {
+      border-left-color: #428bca;
+    }
+
+    .bd-callout-info h6 {
+      color: #5bc0de;
+    }
+
+    .bd-callout-warning h6 {
+      color: #f0ad4e;
+    }
+
+    .bd-callout-danger h6 {
+      color: #d9534f;
+    }
+
+    .bd-callout-success h6 {
+      color: #5cb85c;
+    }
+
+    .bd-callout-primary h6 {
+      color: #428bca;
+    }
+  </style>
+  </head>
+
+  <body>
+  <script src="vendor/prism/prism.js"></script>
+  <!--     <script src="https://myCDN.com/prism@v1.x/components/prism-core.min.js"></script>
+    <script src="https://myCDN.com/prism@v1.x/plugins/autoloader/prism-autoloader.min.js"></script> -->
+
+    <!-- Page Content -->	
+    <div class="container">
+
+      <div class="row">
+
+        <!-- Entries Column -->
+        <div class="col-md-9">
+
+          <h2 class="my-4"><span style="color:darkblue">COMP 2211</span>
+            <small>Introduction to Artificial Intelligence</small>
+          </h2>
+		  
+		  <!-- ### Change assignment number and title ### -->
+		  <h3 class="my-4">Programming Assignment 2:
+            <span style="color:#660066">Roadside Traffic Sign Recognition</span>
+          </h3>
+
+          <!-- Introduction section -->
+		  <!-- ### Complete introduction section for the assignment ### -->
+          <div class="card mb-4">
+		  
+		    <!-- ### Add an image representing the assignment content here ### -->
+            <img class="card-img-top" src="./images/banner.jpg" alt="Card image cap">
+			
+            <div class="card-body" id="introduction">
+              <h3 class="card-title">Introduction</h3>
+              <p class="card-text">
+			    Autonomous driving is a hot topic in artificial intelligence. In this assignment, you will implement a traffic sign recognition system that can recognize traffic signs from images. 
+          <br><br>
+          You will design your own data splitting strategy and build your sign-recognition model in both a traditional machine learning approach and a deep learning approach.
+			  </p>
+            </div>
+            <div class="card-footer text-muted">
+              End of Introduction
+            </div>
+          </div>
+
+          <!-- Description section -->
+		  <!-- ### Complete description section for the assignment ### -->
+          <div class="card mb-4">      
+            <div class="card-body" id="description">
+              <h3 class="card-title">Task Description</h3>
+              <p class="card-text">
+                This assignment consists of 4 parts and 11 tasks. You are required to implement all of them. The total score of this assignment is 15 points. The detailed description and score distribution of each part and task are as follows:
+              </p>
+              <ol>
+                <li>Splitting the Data (1 task)</li>
+                <ul>
+                  <li>Task 1 — Implement <code>split_by_track</code> (1 point)</li>
+                </ul>
+                <li>A classical image-processing front end (6 Tasks)</li>
+                <ul>
+                  <li>Task 2 — Implement <code>to_grayscale</code> (1 point)</li>
+                  <li>Task 3 — Implement <code>convolve2d</code> (2 points)</li>
+                  <li>Task 4 — Implement <code>edge_magnitude</code> (1 point)</li>
+                  <li>Task 5 — Implement <code>intensity_histogram</code> (1.5 points)</li>
+                  <li>Task 6 — Implement <code>pool2d</code> (1.5 points)</li>
+                  <li>Task 7 — Implement <code>build_feature_matrix</code> (2 points)</li>
+                </ul>
+                <li>A K-Nearest-Neighbour baseline (2 Tasks)</li>
+                <ul>
+                  <li>Task 8 — Implement <code>standardize</code> (1 point)</li>
+                  <li>Task 9 — Implement <code>knn_predict</code> (1 point)</li>
+                </ul>
+                <li>A convolutional neural network (2 Tasks)</li>
+                <ul>
+                  <li>Task 10 — Implement <code>build_cnn</code> (1.5 points)</li>
+                  <li>Task 11 — Train, evaluate, and save your CNN (1.5 points). The minimum required accuracy is 80%. FYI, the solution achieved 87% on the validation set and 83% on the hidden test set.</li>
+                </ul>
+              </ol>
+              <p class="card-text">
+                The detailed description of each task can be found in the notebook provided. Self-check cells are also provided for you to check your implementation. Note that the self-check cells are not graded, and you should not rely on them to determine your final score.
+              </p>
+            </div>
+			      <div class="card-footer text-muted">
+              End of Task Description
+            </div>
+          </div>
+
+      <!-- Download section -->
+		  <!-- ### Complete download section for the assignment ### -->
+          <div class="card mb-4">            
+            <div class="card-body" id="download">
+              <h3 class="card-title">Download</h3>
+              <ul>
+                <li>Skeleton code: <a href="./files/comp2211_pa2.ipynb">comp2211_pa2.ipynb</a></li>
+                <li>Dataset: <a href="./files/signs_train.npz">signs_train.npz</a>, <a href="./files/signs_test.npz">signs_test.npz</a></li>
+              </ul>
+              <p><strong>Note:</strong> Please download the notebook and dataset, open the notebook in Google Colab, and upload <code>signs_train.npz</code> and <code>signs_test.npz</code> to the runtime.</p>
+            </div>            
+			<div class="card-footer text-muted">
+              End of Download
+            </div>
+          </div>
+		  
+		  <!-- Submission and deadline section -->
+		  <!-- ### Complete submission and deadline section for the assignment ### -->
+          <div class="card mb-4">            
+            <div class="card-body" id="submission">
+              <h3 class="card-title">Submission and Deadline</h3> 
+              <p>
+                <b>Deadline:</b> 30 November 2026 (Monday), 23:59:00 HKT.
+              </p>
+              <h4>Submission Instructions</h4>
+              <p>Submit <code>comp2211_pa2.py</code> and <code>cnn_model.keras</code> to ZINC by following these steps:</p>
+              <ul>
+                <li>Comment out any additional script you may have included for debugging purposes.</li>
+                <li>Click <code>File</code> → <code>Download</code> → <code>Download .py</code>.</li>
+                <li>Make sure the name of the .py file is <code>comp2211_pa2.py</code>, as this is necessary for ZINC to check your work.</li>
+                <li>Drag the <code>comp2211_pa2.py</code> and <code>cnn_model.keras</code> files over to ZINC's submission panel.</li>
+              </ul>
+
+              <h3>Late Submission Policy</h3>
+              <p>There will be a penalty of -1 point (out of 100) for every minute of late submission.</p>
+              <p>Since the maximum score for this assignment is 15 points, your final score will be calculated by converting your raw percentage score back to the 15-point scale. Effectively, each minute of lateness deducts 1% of the total score (which equals -0.15 points out of 15).</p>
+              <p>Example: Given the PA2 deadline of 23:59:00 on 30 November, a submission at 01:00:00 on 1 December is 61 minutes late. This incurs a 61-point penalty (out of 100), which translates to a 9.15-point deduction from your final score of 15.</p>
+              <p>Minimum Score: The minimum achievable score for an assignment is zero; any negative score following late (and other) deductions will be reset to zero.</p>
+            </div>
+          
+			<div class="card-footer text-muted">
+              End of Submission and Deadline
+            </div>
+          </div>
+		  
+		  <!-- FAQ section -->
+		  <!-- ### Complete FAQ section for the assignment ### -->
+          <div class="card mb-4">            
+            <div class="card-body" id="faq">
+              <h3 class="card-title">Frequently Asked Questions</h3> 			  
+		      <h4>Frequently Asked Questions</h4>
+			  <p>
+  			    <b>Q:</b> How do I confirm my model passes the accuracy threshold in the hidden test cases?<br/>
+  			    <b>A:</b> That's the neat part, you don't. The hidden test cases are only used for grading. You can only check your model's performance on the public test set, which is provided in the notebook. If your model performs well on the public test set, it is likely to perform well on the hidden test cases as well.
+			  </p>			  
+            </div>
+		    <div class="card-footer text-muted">
+              End of Frequently Asked Questions
+            </div>          
+          </div>
+        </div>
+				
+        <!-- Sidebar Widgets Column -->
+        <div class="col-md-3">
+		  <div class="sticky-top">
+            <!-- Menu Widget -->
+            <div class="card my-12">
+              <h5 class="card-header">Menu</h5>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-lg-12">
+                    <ul class="mb-0" type="circle" style="padding-left:20px">
+                      <li>
+                        <a href="#introduction">Introduction</a>
+                      </li>
+                      <li>
+                        <a href="#description">Task Description</a>
+                      </li>
+                      <li>
+                        <a href="#download">Download</a>
+                      </li>
+                      <li>
+                        <a href="#submission">Submission &amp; Deadline</a>
+                      </li>
+                      <li>
+                        <a href="#faq">Frequently Asked Questions</a>
+                      </li>
+                    </ul>
+                  </div>                
+                </div>
+              </div>
+            </div>
+		  
+		    <!-- Maintainance widget -->
+            <div class="card my-4">
+              <h5 class="card-header">Page maintained by</h5>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-lg-12">
+                    <ul class="list-unstyled mb-0">
+                      <li>
+                        Gary CHEUNG Wing Ho
+                      </li>
+                      <li>
+                        Email: <a href="mailto:garywh@ust.hk">garywh@ust.hk</a>
+                      </li>
+                      <li>MO, Yunxiang</li>
+                      <li>Email: <a href="mailto:ymoaj@connect.ust.hk">ymoaj@connect.ust.hk</a></li>
+					            <li>Last Modified: <script type="text/javascript">document.write(document.lastModified);</script></li>
+                    </ul>
+                  </div>				
+                </div>
+              </div>
+            </div>
+		  
+		  
+		    <!-- Homepage widget -->
+            <div class="card my-4">
+              <h5 class="card-header">Homepage</h5>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-lg-12">
+                    <ul class="list-unstyled mb-0">
+                      <li>
+                        <a href="http://course.cse.ust.hk/comp2211">Course Homepage</a>
+                      </li>
+                    </ul>
+                  </div>				
+                </div>
+              </div>
+            </div>
+		  </div>
+        </div>
+      </div>
+      <!-- /.row -->
+
+    </div>
+    <!-- /.container -->
+
+    <!-- Footer -->
+    <footer class="py-5 bg-dark">
+      <div class="container">
+        <p class="m-0 text-center text-white">Maintained by COMP 2211 Teaching Team &copy; 2026 HKUST Computer Science and Engineering</p>
+      </div>
+      <!-- /.container -->
+    </footer>
+
+    <!-- Bootstrap core JavaScript -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>	
+  </body>
+
+</html>
